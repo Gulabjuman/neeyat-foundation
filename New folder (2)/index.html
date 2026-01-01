@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neeyat Foundation - Visual Editor</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div id="preloader"><div class="loader-spinner"><i class="fas fa-circle-notch fa-spin"></i></div></div>
+
+    <!-- HEADER (Main Site) -->
+    <header>
+        <div class="container navbar">
+            <div class="logo" onclick="showPage('home')">
+                <i class="fas fa-hand-holding-heart"></i> Neeyat Foundation
+            </div>
+            <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links">
+                <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+                <li><a onclick="showPage('about')" id="nav-about">About Us</a></li>
+                <li><a onclick="showPage('causes')" id="nav-causes">Our Work</a></li>
+                <li><a onclick="showPage('gallery')" id="nav-gallery">Gallery</a></li>
+                <li><a onclick="showPage('donate')" class="btn btn-primary">Donate Now</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- PAGE: HOME -->
+    <div id="page-home" class="page-view active">
+        <section class="hero">
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <h1 id="hero-title-dynamic">Together We Can Change Lives</h1>
+                <p id="hero-desc-dynamic">Join our mission to provide food, shelter, and healthcare to those in need.</p>
+                <div class="hero-btns">
+                    <button class="btn btn-primary" onclick="showPage('donate')">Donate Now</button>
+                    <button class="btn btn-secondary" onclick="showPage('about')">Read More</button>
+                </div>
+            </div>
+        </section>
+        <section class="impact-strip">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item"><h3>50K+</h3><p>Meals Served</p></div>
+                    <div class="stat-item"><h3>10K+</h3><p>People Helped</p></div>
+                    <div class="stat-item"><h3>500+</h3><p>Volunteers</p></div>
+                </div>
+            </div>
+        </section>
+        <section class="section-padding">
+            <div class="container about-content">
+                <div class="about-img"><img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="About"></div>
+                <div class="about-text">
+                    <h4 style="color:var(--primary-color);">Who We Are</h4>
+                    <h2 style="margin-bottom:15px;">Neeyat is a promise to help.</h2>
+                    <p style="margin-bottom:20px; color:#555;">We are a non-profit organization dedicated to providing humanitarian aid and sustainable support.</p>
+                    <button class="btn btn-secondary" onclick="showPage('about')">Read More About Us</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE: CAUSES -->
+    <div id="page-causes" class="page-view">
+        <div class="page-header"><div class="container"><h2>Our Work</h2><p>Areas where we make an impact</p></div></div>
+        <section class="section-padding"><div class="container"><div class="causes-grid" id="page-causes-container"></div></div></section>
+    </div>
+
+    <!-- PAGE: GALLERY -->
+    <div id="page-gallery" class="page-view">
+        <div class="page-header"><div class="container"><h2>Photo Gallery</h2><p>Visualizing our impact</p></div></div>
+        <section class="section-padding"><div class="container"><div class="gallery-grid" id="page-gallery-container"></div></div></section>
+    </div>
+
+    <!-- PAGE: DONATE -->
+    <div id="page-donate" class="page-view">
+        <div class="page-header"><div class="container"><h2>Make a Donation</h2><p>Your support saves lives</p></div></div>
+        <section class="section-padding">
+            <div class="container">
+                <div class="donation-wrapper">
+                    <h3 style="text-align:center; margin-bottom:20px;">Choose Amount</h3>
+                    <div class="amount-options">
+                        <button type="button" class="amount-btn active" onclick="selectAmount(this, 500)">$5</button>
+                        <button type="button" class="amount-btn" onclick="selectAmount(this, 1000)">$10</button>
+                        <button type="button" class="amount-btn" onclick="selectAmount(this, 2500)">$25</button>
+                        <button type="button" class="amount-btn" onclick="selectAmount(this, 5000)">$50</button>
+                    </div>
+                    <form onsubmit="event.preventDefault(); alert('Thank you for your generous donation!');">
+                        <div class="form-group"><label>Custom Amount</label><input type="number" class="form-control" value="500"></div>
+                        <div class="form-group"><label>Full Name</label><input type="text" class="form-control" placeholder="John Doe"></div>
+                        <div class="form-group"><label>Email Address</label><input type="email" class="form-control" placeholder="john@example.com"></div>
+                        <button class="btn btn-primary" style="width:100%;">Donate Now</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="color:white; margin-bottom:15px;"><i class="fas fa-hand-holding-heart"></i> Neeyat</div>
+                    <p>Committed to welfare of humanity.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a onclick="showPage('home')">Home</a></li>
+                        <li><a onclick="showPage('causes')">Our Causes</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Neeyat Foundation. All Rights Reserved.</p>
+                <span class="admin-link" onclick="openAdminLogin()">Admin Login</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================
+         ELEMENTOR-STYLE ADMIN PANEL
+         ========================= -->
+    <div id="admin-panel">
+        
+        <!-- Login Screen -->
+        <div id="admin-login-screen">
+            <div class="login-card">
+                <h2><i class="fas fa-pencil-ruler"></i> Visual Builder</h2>
+                <input type="password" id="admin-password" placeholder="Password (admin123)" class="form-control">
+                <button class="btn btn-primary" style="width:100%; margin-top:15px;" onclick="checkLogin()">Enter Builder</button>
+                <button onclick="closeAdmin()" style="background:none; border:none; color:#666; margin-top:10px; cursor:pointer;">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Builder Interface -->
+        <div id="admin-dashboard" class="builder-layout" style="display:none;">
+            
+            <!-- Sidebar (Left) -->
+            <div class="builder-sidebar">
+                <div class="builder-header">
+                    <div class="logo" style="color:var(--primary-color); font-size:1.2rem;"><i class="fas fa-layer-group"></i> Builder</div>
+                    <button class="publish-btn" onclick="saveAll()"><i class="fas fa-save"></i> Publish</button>
+                </div>
+                
+                <div class="builder-menu">
+                    <div class="menu-section">
+                        <button class="menu-title" onclick="toggleSection('global-settings')"><i class="fas fa-palette"></i> Global Settings</button>
+                        <div id="global-settings" class="menu-content active">
+                            <div class="e-control">
+                                <label>Primary Color</label>
+                                <div style="display:flex; align-items:center; gap:10px;">
+                                    <input type="color" id="global-primary-color" value="#c62828" oninput="updateGlobalColor(this.value)">
+                                    <input type="text" class="form-control-sm" value="#c62828" readonly>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-section">
+                        <button class="menu-title" onclick="toggleSection('hero-widget')"><i class="fas fa-home"></i> Hero Section</button>
+                        <div id="hero-widget" class="menu-content active">
+                            <div class="e-control">
+                                <label>Headline</label>
+                                <input type="text" id="edit-hero-title" class="form-control-sm" oninput="livePreviewHero()">
+                            </div>
+                            <div class="e-control">
+                                <label>Description</label>
+                                <textarea id="edit-hero-desc" class="form-control-sm" rows="3" oninput="livePreviewHero()"></textarea>
+                            </div>
+                            <div class="e-control">
+                                <label>Background Image</label>
+                                <input type="text" id="edit-hero-bg" class="form-control-sm" oninput="livePreviewHero()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-section">
+                        <button class="menu-title" onclick="toggleSection('causes-widget')"><i class="fas fa-hand-holding-heart"></i> Causes (Cards)</button>
+                        <div id="causes-widget" class="menu-content">
+                            <button class="btn btn-sm btn-primary" style="width:100%; margin-bottom:15px;" onclick="openCauseModal()">+ Add New Cause</button>
+                            <div id="admin-causes-list" style="display:grid; gap:10px;">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-section">
+                        <button class="menu-title" onclick="toggleSection('gallery-widget')"><i class="fas fa-images"></i> Gallery</button>
+                        <div id="gallery-widget" class="menu-content">
+                            <div class="e-control">
+                                <label>Image URL</label>
+                                <div style="display:flex; gap:5px;">
+                                    <input type="text" id="new-gallery-url" class="form-control-sm">
+                                    <button class="btn btn-sm btn-primary" onclick="addGalleryImage()">Add</button>
+                                </div>
+                            </div>
+                            <div id="admin-gallery-list" style="display:grid; grid-template-columns: 1fr 1fr; gap:5px; margin-top:10px;">
+                                <!-- Thumbnails -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="builder-footer">
+                    <button class="btn btn-danger" style="width:100%; padding:10px;" onclick="logout()"><i class="fas fa-times"></i> Exit Builder</button>
+                </div>
+            </div>
+
+            <!-- Live Preview Area (Right) -->
+            <div class="builder-preview">
+                <div class="preview-header"><i class="fas fa-desktop"></i> Live Preview</div>
+                <div class="preview-frame">
+                    <!-- We clone the Main Site DOM here via JS, or just style the body to look like it -->
+                    <!-- For simplicity in this version, we edit the actual DOM in real time -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="cause-modal-overlay" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header"><h3>Edit Cause</h3><button onclick="closeCauseModal()" style="border:none; background:none; cursor:pointer;">&times;</button></div>
+            <div class="modal-body">
+                <input type="hidden" id="cause-index">
+                <div class="e-control"><label>Title</label><input type="text" id="modal-cause-title" class="form-control"></div>
+                <div class="e-control"><label>Description</label><textarea id="modal-cause-desc" class="form-control" rows="3"></textarea></div>
+                <div class="e-control"><label>Image URL</label><input type="text" id="modal-cause-img" class="form-control"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCauseModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveCauseFromModal()">Update</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script src="js/script.js" defer></script>
+</body>
+</html>
